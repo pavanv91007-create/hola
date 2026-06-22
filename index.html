@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry 💛</title>
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Particles (Hearts/Stars) -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Floating hearts and sparkles backdrop decoration -->
+    <div class="decorations">
+        <div class="emoji-decor decor-1">🌸</div>
+        <div class="emoji-decor decor-2">✨</div>
+        <div class="emoji-decor decor-3">💖</div>
+        <div class="emoji-decor decor-4">🐾</div>
+    </div>
+
+    <!-- Main Glassmorphism Container Card -->
+    <div class="card-container">
+        
+        <!-- SLIDE 1: INTRO -->
+        <div class="slide active" id="slide-1">
+            <div class="gif-wrapper">
+                <div class="tenor-gif-embed" data-postid="18519830" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+                    <a href="https://tenor.com/view/love-bear-panda-gif-18519830">Love Bear Sticker</a> from <a href="https://tenor.com/search/love-stickers">Love Stickers</a>
+                </div>
+                <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+            </div>
+            <h1 class="slide-title">Hey there... 🌸</h1>
+            <p class="slide-text">I know I messed up recently, and I feel really, really bad about it. I never wanted to make you sad or upset.</p>
+            <button class="btn btn-primary" onclick="nextSlide(2)">
+                <span>Shall we move to the next slide? 🥺</span>
+                <div class="btn-ripple"></div>
+            </button>
+        </div>
+
+        <!-- SLIDE 2: THE BOND -->
+        <div class="slide" id="slide-2">
+            <div class="gif-wrapper">
+                <div class="tenor-gif-embed" data-postid="1612370722276227177" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+                    <a href="https://tenor.com/view/peach-cat-white-cat-peach-loves-goma-peach-and-goma-excited-gif-1612370722276227177">Peach Cat White Cat GIF</a> from <a href="https://tenor.com/search/peach+cat-gifs">Peach Cat GIFs</a>
+                </div>
+                <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+            </div>
+            <h1 class="slide-title">You mean so much to me... ✨</h1>
+            <p class="slide-text">You're not just my sister, you're my best friend too. The days are so quiet, boring, and empty when you're mad at me. I really miss our chats and laughing together. 🥺</p>
+            <button class="btn btn-secondary" onclick="nextSlide(3)">
+                <span>One more slide, please... 👉👈</span>
+                <div class="btn-ripple"></div>
+            </button>
+        </div>
+
+        <!-- SLIDE 3: INTERACTIVE APOLOGY GAME -->
+        <div class="slide" id="slide-3">
+            <div class="gif-wrapper">
+                <div class="tenor-gif-embed" data-postid="5695742536452074587" data-share-method="host" data-aspect-ratio="0.923077" data-width="100%">
+                    <a href="https://tenor.com/view/wow-sparkle-eyes-bunny-rabbit-cute-gif-5695742536452074587">Wow Sparkle Eyes GIF</a> from <a href="https://tenor.com/search/wow-gifs">Wow GIFs</a>
+                </div>
+                <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+            </div>
+            <h1 class="slide-title">The Big Question... 💖</h1>
+            <p class="slide-text">So... are you accepting my sorry? Please say yes! 🥺</p>
+            
+            <!-- Game Response Buttons -->
+            <div class="btn-group">
+                <button class="btn btn-yes" id="btn-yes" onclick="acceptApology()">
+                    Yes, I forgive you! 🥰
+                </button>
+                <button class="btn btn-no" id="btn-no" onclick="clickNo()">
+                    No 😤
+                </button>
+            </div>
+            <p class="helper-text" id="game-helper-text">Hint: There is only one correct answer! 😉</p>
+        </div>
+
+        <!-- SLIDE 4: SUCCESS / CELEBRATION -->
+        <div class="slide" id="slide-4">
+            <div class="gif-wrapper">
+                <div class="tenor-gif-embed" data-postid="5695742536452074587" data-share-method="host" data-aspect-ratio="0.923077" data-width="100%">
+                    <a href="https://tenor.com/view/wow-sparkle-eyes-bunny-rabbit-cute-gif-5695742536452074587">Wow Sparkle Eyes GIF</a> from <a href="https://tenor.com/search/wow-gifs">Wow GIFs</a>
+                </div>
+                <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+            </div>
+            <h1 class="slide-title">YAY! You accepted! 🎉</h1>
+            <p class="slide-text">Thank you for being the most amazing sister and friend ever! I promise to make it up to you with treats, chocolates, and your favorite food! 🍫🍕🍰</p>
+            <button class="btn btn-primary" onclick="nextSlide(5)">
+                <span>Read My Letter 💌</span>
+                <div class="btn-ripple"></div>
+            </button>
+        </div>
+
+        <!-- SLIDE 5: THE MEDIEVAL LETTER -->
+        <div class="slide" id="slide-5">
+            <h1 class="slide-title">A Message For You... ✉️</h1>
+            <p class="slide-text">Click the envelope or button to read it! 👉👈</p>
+            
+            <div class="envelope-wrapper">
+                <div class="envelope" id="envelope" onclick="openLetter()">
+                    <div class="flap top-flap"></div>
+                    <div class="flap left-flap"></div>
+                    <div class="flap right-flap"></div>
+                    <div class="envelope-back"></div>
+                    <div class="letter" id="letter">
+                        <div class="letter-text">
+                            <p class="dear">Dear Sister & Best Friend, 🌸</p>
+                            <p class="body-text">I am so incredibly lucky to have you in my life. Even though we tease each other, fight over silly things, and I drive you crazy sometimes, you're the absolute best sister and friend I could ever ask for.</p>
+                            <p class="body-text">Thank you for accepting my sorry. I promise to buy you chocolates and treat you to your favorite foods as a peace offering! 🍫🍕🍰</p>
+                            <p class="signature">With lots of love, <br>Your Brother/Friend 💖</p>
+                        </div>
+                    </div>
+                    <div class="wax-seal" id="wax-seal">
+                        <span class="seal-heart">💖</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" id="btn-open-envelope" onclick="openLetter()">
+                <span>Open Letter ✉️</span>
+                <div class="btn-ripple"></div>
+            </button>
+            <button class="btn btn-secondary restart-btn hide" id="btn-restart" onclick="restartGame()" style="margin-top: 15px;">
+                <span>Start Over 💖</span>
+                <div class="btn-ripple"></div>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Script loading -->
+    <script src="script.js"></script>
+</body>
+</html>
